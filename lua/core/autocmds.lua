@@ -1,0 +1,3 @@
+-- Autocommands
+-- Add your custom autocommands here
+-- LazyVim already sets sensible defaults

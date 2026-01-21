@@ -1,0 +1,3 @@
+-- Options
+-- Add your custom options here
+-- LazyVim already sets sensible defaults

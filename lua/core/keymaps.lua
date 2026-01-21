@@ -1,0 +1,3 @@
+-- Keymaps
+-- Add your custom keymaps here
+-- LazyVim already sets sensible defaults
