@@ -1,28 +1,45 @@
-return {
-	"mason-org/mason.nvim",
-	dependencies = {
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
-	},
-	config = function()
-		require("mason").setup()
+-- Auto-install tools with mason-tool-installer
+-- Automatically installs LSP servers, formatters, and linters
+-- LazyVim handles Mason setup, this ensures tools are installed
 
-		require("mason-tool-installer").setup({
+return {
+	{
+		"WhoIsSethDaniel/mason-tool-installer.nvim",
+		dependencies = { "mason-org/mason.nvim" },
+		opts = {
 			ensure_installed = {
+				-- Lua
+				"lua-language-server",
 				"stylua",
-				"black",
+
+				-- Python
+				"pyright",
+				"ruff",
+
+				-- C#
+				"omnisharp",
+				"csharpier",
+
+				-- Web (JS/TS)
+				"typescript-language-server",
 				"prettier",
-				"clang-format",
+				"eslint-lsp",
+				"sonarlint-language-server",
+
+				-- Docker
+				"dockerfile-language-server",
+				"docker-compose-language-service",
+				"hadolint",
+
+				-- Shell
+				"bash-language-server",
 				"shfmt",
-				"gofumpt",
-				"rustfmt",
+				"shellcheck",
+
+				-- Add more tools as needed
 			},
 			auto_update = false,
-		})
-
-		-- Automatically make all Mason-installed binaries executable
-		local mason_packages = vim.fn.stdpath("data") .. "/mason/packages"
-		for _, tool in ipairs(vim.fn.globpath(mason_packages, "*/*", false, true)) do
-			os.execute("chmod +x " .. tool)
-		end
-	end,
+			run_on_start = true,
+		},
+	},
 }

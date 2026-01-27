@@ -1,22 +1,23 @@
+-- Linting with nvim-lint
+-- LazyVim includes nvim-lint with auto-linting
+-- Just specify linters for your languages
+
 return {
-	"mfussenegger/nvim-lint",
-	event = { "BufReadPre", "BufNewFile" },
-	config = function()
-		local lint = require("lint")
-
-		lint.linters_by_ft = {
-			-- Add your linters here
-			-- lua = { "luacheck" },
-		}
-
-		-- Auto-lint on save and text changed
-		local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
-
-		vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
-			group = lint_augroup,
-			callback = function()
-				lint.try_lint()
-			end,
-		})
-	end,
+	{
+		"mfussenegger/nvim-lint",
+		opts = {
+			-- LazyVim handles auto-linting
+			linters_by_ft = {
+				python = { "ruff" },
+				javascript = { "eslint" },
+				typescript = { "eslint" },
+				javascriptreact = { "eslint" },
+				typescriptreact = { "eslint" },
+				sh = { "shellcheck" },
+				docker = { "hadolint" },
+				css = { "sonarlint-language-server" },
+				-- Add more as needed
+			},
+		},
+	},
 }
