@@ -36,6 +36,10 @@ return {
 				"shfmt",
 				"shellcheck",
 
+				-- Rust
+				"rust_analyzer",
+				"bacon",
+
 				-- Add more tools as needed
 			},
 			auto_update = false,

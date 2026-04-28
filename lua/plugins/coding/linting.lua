@@ -16,6 +16,7 @@ return {
 				sh = { "shellcheck" },
 				docker = { "hadolint" },
 				css = { "sonarlint-language-server" },
+				rust = { "bacon" },
 				-- Add more as needed
 			},
 		},
